@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <!-- Базовые настройки документа -->
+    <meta charset="UTF-8"> <!-- Кодировка UTF-8 для поддержки кириллицы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность для мобильных устройств -->
+    <title>Веб-разработка</title> <!-- Заголовок страницы в браузере -->
+    
+    <!-- Подключение внешних стилей -->
+    <link rel="stylesheet" href="css/styles.css"> <!-- Основной файл стилей -->
+    
+    <!-- Динамически созданная иконка сайта (эмодзи ракеты) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    
+    <!-- Встроенные стили для подсветки текста -->
+    <style>
+        .highlight {
+            color: var(--accent); /* Использование CSS-переменной для цвета */
+            font-weight: 600; /* Полужирное начертание */
+            text-shadow: 0 0 8px rgba(180, 255, 0, 0.3); /* Свечение текста */
+            position: relative; /* Для позиционирования псевдоэлемента */
+            padding: 2px 4px; /* Внутренние отступы */
+        }
+
+        /* Анимированное подчеркивание при наведении */
+        .highlight::after {
+            content: ''; /* Псевдоэлемент для линии */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent); /* Цвет линии */
+            transform: scaleX(0); /* Изначально скрыта */
+            transform-origin: right; /* Точка трансформации справа */
+            transition: transform 0.3s ease; /* Плавная анимация */
+        }
+
+        /* Анимация появления линии при наведении */
+        .highlight:hover::after {
+            transform: scaleX(1); /* Полное отображение линии */
+            transform-origin: left; /* Точка трансформации слева */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Анимированный фон -->
+    <div class="gradient-bg"></div> <!-- Градиентный фон -->
+    <div class="bg-animation"> <!-- Контейнер для анимированных элементов -->
+        <div id="ball1"></div> <!-- Анимированный шар 1 -->
+        <div id="ball2"></div> <!-- Анимированный шар 2 -->
+    </div>
+
+    <!-- Панель глобальных элементов управления -->
+    <div class="global-controls">
+        <!-- Кнопка переключения навигации (бургер-меню) -->
+        <button class="nav-toggle-global" id="navToggleGlobal" aria-label="Открыть/закрыть навигацию">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Кнопка переключения темы с подсказкой -->
+        <button class="control-button theme-toggle-btn" id="theme-toggle">
+            🌙 <!-- Иконка луны -->
+            <span class="theme-tooltip">Сменить тему</span> <!-- Всплывающая подсказка -->
+        </button>
+
+        <!-- Кнопка включения/выключения музыки с подсказкой -->
+        <button class="control-button music-toggle-btn">
+            🎵 <!-- Иконка ноты -->
+            <span class="music-tooltip">Включить вайб</span> <!-- Всплывающая подсказка -->
+        </button>
+    </div>
+
+    <!-- Боковая панель навигации -->
+    <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-content">
+            <ul>
+                <!-- Навигационные ссылки с иконками -->
+                <li><a href="#home">👋 Главная</a></li>
+                <li><a href="#about">📖 Обо мне</a></li>
+                <li><a href="#services">🛠️ Услуги</a></li>
+                <li><a href="#advantages">🏆 Преимущества</a></li>
+                <li><a href="#projects">💼 Проекты</a></li>
+                <li><a href="#contact">📞 Контакты</a></li>
+                <li><a href="#form">✉️ Обратная связь</a></li>
+                <li><a href="#urls">🔗 Ссылки</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент страницы -->
+    <main class="main-content-wrapper">
+        <!-- Шапка сайта -->
+        <header>
+            <div class="container">
+                <h1><span class="highlight">Веб-разработка с cyberbatch</span> 🚀</h1> <!-- Заголовок с подсветкой -->
+                
+                <!-- Бегущая строка с информацией -->
+                <div class="fancy-marquee">
+                    <div class="marquee-content">
+                        ✨ Добро пожаловать на лучший сайт! 💻 Создаю современные и адаптивные веб-сайты когда захочу ✨ Почувствуй
+                        вайб бессонных ночей 🎨 Уникальный дизайн 2010-х ⚡ Быстрая работа с ИИ 🛠️ Техническая поддержка матом ✨ Не
+                        благодари!
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Секция "Главная" -->
+        <section id="home" class="card">
+            <h2>👋 Привет!</h2>
+            <p>
+                Я — <span class="highlight">команда энтузиастов</span>, которая до сих пор гуглит, как центрировать
+                div.
+                <br>
+                Мой девиз: "Если <span class="highlight">работает</span> — не трогай, если не работает — 
+                перезагрузи".
+                <br>
+                Мой опыт <span class="highlight">более 15 лет</span> и 0 в веб-разработке.
+            </p>
+            <br>
+            <div>
+                <ul>
+                    <li>Современные технологии: HTML6, CSS4 и JS+ и ReactPro.</li>
+                    <li>Отзывчивый дизайн, который работает на любых устройствах.</li>
+                    <li>Оптимизация производительности и скорости загрузки.</li>
+                    <li>Техническая поддержка и доработка существующих проектов.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Секция "Обо мне" -->
+        <section id="about" class="card">
+            <h2>📖 Обо мне</h2>
+            <div>
+                <ul>
+                    <li>Всё началось с верстки простых страниц — клик-клик, и вот уже первый сайт в продакшене.
+                        Теперь же в моем арсенале не только <abbr title="HyperText Markup Language">HTML</abbr> и <abbr title="Cascading Style Sheets">CSS</abbr>, но и целый фреймворк идей и подходов.</li>
+                    <li>Обожаю нестандартные задачи: чем больше затык — тем выше азарт. Архитектура сложных
+                        интерфейсов, <abbr title="JavaScript">JS</abbr>, анимации — всё, где можно нажать <abbr title="DevTools">Ctrl+Shift+Ш</abbr> и подумать
+                        нестандартно.</li>
+                    <li>Работал с клиентами из разных стран и сфер — от стартапов до серьёзных корпораций. Говорю на
+                        языке бизнеса, но думаю в коде. Всё — в моей голове.</li>
+                    <li>Моя цель — не просто «сделать сайт», а запустить цифровой инструмент, который помогает
+                        бизнесу расти, продавать и удивлять самих себя.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Секция "Услуги" с таблицей -->
+        <section id="services" class="card">
+            <h2>🛠️ Услуги</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Услуга</th>
+                        <th>Описание</th>
+                        <th>Сроки</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Дизайн</td>
+                        <td>Создание дизайна шаурмы под ключ</td>
+                        <td>от 3 дней</td>
+                    </tr>
+                    <tr>
+                        <td>Дебаг</td>
+                        <td>"Это фича, а не баг"</td>
+                        <td>от 1 дня</td>
+                    </tr>
+                    <tr>
+                        <td>Консультация</td>
+                        <td>Разговор с глазу на глаз</td>
+                        <td>от 1 часа</td>
+                    </tr>
+                    <tr>
+                        <td>Поддержка</td>
+                        <td>Техническая поддержка пенделем</td>
+                        <td>24/7</td>
+                    </tr>
+                    <tr>
+                        <td>Веб-разработка</td>
+                        <td>"Сделай как у Apple, но за 500 рублей"</td>
+                        <td>1 сообщение</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Секция "Преимущества" -->
+        <section id="advantages" class="card">
+            <h2>🏆 Преимущества</h2>
+            <div>
+                <ul>
+                    <li>Качество контента зашкаливает.</li>
+                    <li>Вдохновение с табуретки в деревне.</li> <!-- Юмористические преимущества -->
+                    <li>Поддержка 24/7.</li>
+                    <li>Гарантия на код.</li>
+                    <li>Чай с печеньками.</li>
+                    <li>Сырые котики.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Секция "Проекты" -->
+        <section id="projects" class="card">
+            <h2>💼 Проекты</h2>
+            <div>
+                <ol>
+                    <li>Корпоративные сайты.</li>
+                    <li>Интернет-магазины.</li>
+                    <li>Веб-приложения.</li>
+                    <li>Лендинги для стартапов.</li>
+                    <li>Боты для Telegram.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Секция "Контакты" с таблицей -->
+        <section id="contact" class="card">
+            <h2>📞 Контакты</h2>
+            <table>
+                <caption></caption> <!-- Пустой заголовок таблицы -->
+                <thead>
+                    <tr>
+                        <th>Отдел</th>
+                        <th>Мыло</th> <!-- Неформальное название для email -->
+                        <th>Сотовый</th> <!-- Неформальное название для телефона -->
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Поддержка</td>
+                        <td>support@example.com</td> <!-- Заглушка для email -->
+                        <td>+7 (123) 456-78-90</td> <!-- Заглушка для телефона -->
+                    </tr>
+                    <tr>
+                        <td>Продажи</td>
+                        <td>sales@example.com</td> <!-- Заглушка для email -->
+                        <td>+7 (123) 456-78-91</td> <!-- Заглушка для телефона -->
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Секция "Обратная связь" с формой -->
+        <section id="form" class="card">
+            <h2>✉️ Обратная связь</h2>
+            <form>
+                <fieldset>
+                    <legend>Напиши мне, если не нашел контакты</legend> <!-- Описание назначения формы -->
+
+                    <!-- Поле для имени -->
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" autocomplete="name" name="name" required placeholder="Введите ваше имя">
+
+                    <!-- Поле для email -->
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" autocomplete="email" name="email" required placeholder="Введите ваше мыло">
+
+                    <!-- Кастомный селект для выбора услуги -->
+                    <label for="service">Услуга:</label>
+                    <div class="custom-select">
+                        <div class="select-trigger">
+                            <span class="selected-value">-- выбери услугу --</span>
+                            <span class="arrow">▼</span> <!-- Иконка стрелки -->
+                        </div>
+                        <div class="select-options">
+                            <!-- Варианты услуг с юмористическими описаниями -->
+                            <div class="option" data-value="design">Дизайн шаурмы (500 руб/час)</div>
+                            <div class="option" data-value="debug">Дебаг "Это фича, а не баг" (2000 руб/баг)</div>
+                            <div class="option" data-value="consultation">Консультация с глазу на глаз (5000 руб/час)
+                            </div>
+                            <div class="option" data-value="support">Поддержка пенделем (20000 руб/мес)</div>
+                            <div class="option" data-value="development">Разработка "Сделай как у Apple, но за 500
+                                рублей" (1000000 руб)</div>
+                            <div class="option" data-value="other">Другое</div>
+                        </div>
+                        <!-- Скрытый нативный select для fallback и обработки формы -->
+                        <select id="service" style="display: none;">
+                            <option value="">-- выбери услугу --</option>
+                            <option value="design">Дизайн шаурмы (500 руб/час)</option>
+                            <option value="debug">Дебаг "Это фича, а не баг" (2000 руб/баг)</option>
+                            <option value="consultation">Консультация с глазу на глаз (5000 руб/час)</option>
+                            <option value="support">Поддержка пенделем (20000 руб/мес)</option>
+                            <option value="development">Разработка "Сделай как у Apple, но за 500 рублей" (1000000 руб)
+                            </option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+
+                    <!-- Поле для сообщения -->
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" rows="4" required
+                        placeholder="Расскажи о своём проекте и чё хотел-то"></textarea> <!-- Неформальный плейсхолдер -->
+
+                    <!-- Кнопки формы -->
+                    <button type="submit">Отправить</button>
+                    <button type="reset">Очистить</button>
+                </fieldset>
+            </form>
+        </section>
+
+        <!-- Боковая секция "Ссылки" на соцсети -->
+        <aside id="urls" class="card">
+            <h2>🔗 Ссылки</h2>
+            <ul class="social-links">
+                <li>
+                    <a href="https://github.com/cyberbatch" target="_blank">
+                        <img src="images/github.svg" alt="GitHub" class="icon"> GitHub
+                    </a>
+                </li>
+                <li>
+                    <a href="https://linkedin.com/in/cyberbatch" target="_blank">
+                        <img src="images/linkedin.svg" alt="LinkedIn" class="icon"> LinkedIn
+                    </a>
+                </li>
+                <li>
+                    <a href="https://t.me/cyberbatch" target="_blank">
+                        <img src="images/telegram.svg" alt="Telegram" class="icon"> Telegram
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Подвал сайта -->
+        <footer>
+            <div class="container">
+                <p>
+                    <img src="images/image.png" alt="Логотип Отдела киберпреступлений" style="width:65px">
+                </p>
+                <p><span class="highlight">© 2025 cyberbatch.</span> Все права защищены.
+                    <br>
+                    Мой первый и последний сайт. Только попробуй что-нибудь украсть. <!-- Юмористическое предупреждение -->
+                </p>
+                <address>
+                    Свяжитесь со мной: <a href="mailto:cyberbatch@yandex.ru">cyberbatch@yandex.ru</a>
+                </address>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Подключение основного JavaScript-файла как модуля -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
